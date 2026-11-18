@@ -1,0 +1,326 @@
+{
+  "title": "An order is on disk before the shopper hears yes, and search catches up within seconds",
+  "blocks": [
+    {
+      "id": "shopper",
+      "kind": "actor",
+      "name": "Shopper",
+      "role": "Browses and buys books"
+    },
+    {
+      "id": "web",
+      "kind": "app",
+      "name": "Shop web app",
+      "role": "Shows the cart and checks out",
+      "group": "phone",
+      "parts": [
+        {
+          "id": "cart-ui",
+          "shape": "ui",
+          "name": "Cart",
+          "role": "Lists what the shopper picked"
+        },
+        {
+          "id": "checkout-ui",
+          "shape": "ui",
+          "name": "Checkout",
+          "role": "Takes the card and places the order"
+        }
+      ]
+    },
+    {
+      "id": "api",
+      "kind": "service",
+      "name": "Orders API",
+      "role": "Checks, charges, then records",
+      "group": "cloud",
+      "about": "One Go service behind the load balancer. It answers only after the order and its outbox event commit together.",
+      "parts": [
+        {
+          "id": "http",
+          "shape": "api",
+          "name": "HTTP handler",
+          "role": "Parses requests and replies"
+        },
+        {
+          "id": "orders",
+          "shape": "module",
+          "name": "Order flow",
+          "role": "Validates, prices and reserves"
+        },
+        {
+          "id": "outbox-writer",
+          "shape": "relay",
+          "name": "Outbox writer",
+          "role": "Adds the event to the commit"
+        }
+      ]
+    },
+    {
+      "id": "db",
+      "kind": "store",
+      "name": "Orders database",
+      "role": "Keeps orders and events",
+      "group": "cloud",
+      "medium": "disk",
+      "tag": "RDS",
+      "critical": true,
+      "parts": [
+        {
+          "id": "orders-table",
+          "shape": "store",
+          "name": "Orders table",
+          "role": "One row per order",
+          "medium": "disk"
+        },
+        {
+          "id": "outbox",
+          "shape": "log",
+          "name": "Outbox",
+          "role": "Events waiting to ship"
+        }
+      ]
+    },
+    {
+      "id": "relay",
+      "kind": "worker",
+      "name": "Outbox relay",
+      "role": "Ships new events",
+      "group": "cloud",
+      "lane": "background",
+      "parts": [
+        {
+          "id": "poller",
+          "shape": "timer",
+          "name": "Poller",
+          "role": "Reads new events every second"
+        },
+        {
+          "id": "publisher",
+          "shape": "relay",
+          "name": "Publisher",
+          "role": "Sends each event once"
+        }
+      ]
+    },
+    {
+      "id": "search",
+      "kind": "service",
+      "name": "Search",
+      "role": "Finds books and orders",
+      "group": "cloud",
+      "lane": "background",
+      "parts": [
+        {
+          "id": "indexer",
+          "shape": "uploader",
+          "name": "Indexer",
+          "role": "Applies order events"
+        },
+        {
+          "id": "index",
+          "shape": "store",
+          "name": "Search index",
+          "role": "Words to orders",
+          "medium": "memory"
+        }
+      ]
+    },
+    {
+      "id": "payments",
+      "kind": "external",
+      "name": "Card processor",
+      "role": "Charges cards"
+    }
+  ],
+  "groups": [
+    {
+      "id": "phone",
+      "label": "Shopper's phone",
+      "kind": "zone"
+    },
+    {
+      "id": "cloud",
+      "label": "Our AWS account",
+      "kind": "zone"
+    }
+  ],
+  "links": [
+    {
+      "from": "shopper",
+      "to": "cart-ui",
+      "label": "picks books",
+      "style": "sync"
+    },
+    {
+      "from": "shopper",
+      "to": "checkout-ui",
+      "label": "taps Buy",
+      "style": "sync"
+    },
+    {
+      "from": "cart-ui",
+      "to": "http",
+      "label": "GET /cart",
+      "style": "sync"
+    },
+    {
+      "from": "checkout-ui",
+      "to": "http",
+      "label": "POST /orders",
+      "style": "sync"
+    },
+    {
+      "from": "http",
+      "to": "orders",
+      "label": "the cart",
+      "style": "sync"
+    },
+    {
+      "from": "orders",
+      "to": "payments",
+      "label": "charge the card",
+      "style": "sync"
+    },
+    {
+      "from": "orders",
+      "to": "orders-table",
+      "label": "insert order",
+      "style": "sync"
+    },
+    {
+      "from": "outbox-writer",
+      "to": "outbox",
+      "label": "append event",
+      "style": "sync"
+    },
+    {
+      "from": "orders",
+      "to": "outbox-writer",
+      "label": "order placed",
+      "style": "sync"
+    },
+    {
+      "from": "poller",
+      "to": "outbox",
+      "label": "read new events",
+      "style": "control"
+    },
+    {
+      "from": "poller",
+      "to": "publisher",
+      "label": "a batch",
+      "style": "sync"
+    },
+    {
+      "from": "publisher",
+      "to": "indexer",
+      "label": "order event",
+      "style": "async"
+    },
+    {
+      "from": "indexer",
+      "to": "index",
+      "label": "update",
+      "style": "sync"
+    }
+  ],
+  "path": {
+    "title": "Placing an order",
+    "steps": [
+      {
+        "from": "shopper",
+        "to": "checkout-ui",
+        "say": "tap Buy"
+      },
+      {
+        "from": "checkout-ui",
+        "to": "http",
+        "say": "POST /orders"
+      },
+      {
+        "from": "api",
+        "to": "api",
+        "say": "check the cart (and 1 more)"
+      },
+      {
+        "from": "orders",
+        "to": "payments",
+        "say": "charge the card"
+      },
+      {
+        "from": "orders",
+        "to": "orders-table",
+        "say": "write the order"
+      },
+      {
+        "from": "http",
+        "to": "checkout-ui",
+        "say": "201 Created",
+        "waitsFor": 5
+      }
+    ]
+  },
+  "stories": [
+    {
+      "id": "search-catches-up",
+      "label": "Search catches up",
+      "title": "A new order reaches search",
+      "tone": "ok",
+      "steps": [
+        {
+          "from": "poller",
+          "to": "outbox",
+          "say": "read new events"
+        },
+        {
+          "from": "publisher",
+          "to": "indexer",
+          "say": "send the order event"
+        },
+        {
+          "from": "indexer",
+          "to": "index",
+          "say": "update the index"
+        }
+      ]
+    },
+    {
+      "id": "declined",
+      "label": "Card declined",
+      "title": "The card processor says no",
+      "tone": "fail",
+      "steps": [
+        {
+          "from": "orders",
+          "to": "payments",
+          "say": "charge the card"
+        },
+        {
+          "from": "payments",
+          "to": "orders",
+          "say": "declined",
+          "mark": "stop"
+        },
+        {
+          "from": "http",
+          "to": "checkout-ui",
+          "say": "402, try another card"
+        }
+      ]
+    }
+  ],
+  "notes": [
+    {
+      "on": "outbox",
+      "text": "events kept for 7 days"
+    },
+    {
+      "link": {
+        "from": "publisher",
+        "to": "indexer"
+      },
+      "text": "about 2 s behind"
+    }
+  ]
+}

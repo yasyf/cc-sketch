@@ -1,0 +1,137 @@
+{
+  "title": "Order flow: Validates, prices and reserves",
+  "blocks": [
+    {
+      "id": "validate",
+      "kind": "service",
+      "name": "Validator",
+      "role": "Rejects bad carts"
+    },
+    {
+      "id": "price",
+      "kind": "service",
+      "name": "Pricer",
+      "role": "Applies prices and tax"
+    },
+    {
+      "id": "reserve",
+      "kind": "service",
+      "name": "Reserver",
+      "role": "Holds stock and charges"
+    },
+    {
+      "id": "http",
+      "kind": "external",
+      "name": "HTTP handler",
+      "role": "Parses requests and replies"
+    },
+    {
+      "id": "payments",
+      "kind": "external",
+      "name": "Card processor",
+      "role": "Charges cards"
+    },
+    {
+      "id": "db",
+      "kind": "external",
+      "name": "Orders database",
+      "role": "Keeps orders and events"
+    },
+    {
+      "id": "outbox-writer",
+      "kind": "external",
+      "name": "Outbox writer",
+      "role": "Adds the event to the commit"
+    }
+  ],
+  "links": [
+    {
+      "from": "http",
+      "to": "validate",
+      "label": "the cart",
+      "style": "sync"
+    },
+    {
+      "from": "validate",
+      "to": "price",
+      "label": "valid lines",
+      "style": "sync"
+    },
+    {
+      "from": "price",
+      "to": "reserve",
+      "label": "priced order",
+      "style": "sync"
+    },
+    {
+      "from": "reserve",
+      "to": "payments",
+      "label": "charge the card",
+      "style": "sync"
+    },
+    {
+      "from": "reserve",
+      "to": "db",
+      "label": "insert order",
+      "style": "sync"
+    },
+    {
+      "from": "reserve",
+      "to": "outbox-writer",
+      "label": "order placed",
+      "style": "sync"
+    }
+  ],
+  "path": {
+    "title": "Placing an order",
+    "steps": [
+      {
+        "from": "http",
+        "to": "validate",
+        "say": "check the cart"
+      },
+      {
+        "from": "validate",
+        "to": "price",
+        "say": "price each line"
+      },
+      {
+        "from": "reserve",
+        "to": "payments",
+        "say": "charge the card"
+      },
+      {
+        "from": "reserve",
+        "to": "db",
+        "say": "write the order"
+      }
+    ]
+  },
+  "stories": [
+    {
+      "id": "declined",
+      "label": "Card declined",
+      "title": "The card processor says no",
+      "tone": "fail",
+      "steps": [
+        {
+          "from": "reserve",
+          "to": "payments",
+          "say": "charge the card"
+        },
+        {
+          "from": "payments",
+          "to": "reserve",
+          "say": "declined",
+          "mark": "stop"
+        }
+      ]
+    }
+  ],
+  "notes": [
+    {
+      "on": "reserve",
+      "text": "stock held for 15 minutes"
+    }
+  ]
+}

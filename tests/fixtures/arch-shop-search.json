@@ -1,0 +1,67 @@
+{
+  "title": "Search: Finds books and orders",
+  "blocks": [
+    {
+      "id": "indexer",
+      "kind": "worker",
+      "name": "Indexer",
+      "role": "Applies order events"
+    },
+    {
+      "id": "index",
+      "kind": "store",
+      "name": "Search index",
+      "role": "Words to orders",
+      "medium": "memory"
+    },
+    {
+      "id": "relay",
+      "kind": "external",
+      "name": "Outbox relay",
+      "role": "Ships new events"
+    }
+  ],
+  "links": [
+    {
+      "from": "relay",
+      "to": "indexer",
+      "label": "order event",
+      "style": "async"
+    },
+    {
+      "from": "indexer",
+      "to": "index",
+      "label": "update",
+      "style": "sync"
+    }
+  ],
+  "stories": [
+    {
+      "id": "search-catches-up",
+      "label": "Search catches up",
+      "title": "A new order reaches search",
+      "tone": "ok",
+      "steps": [
+        {
+          "from": "relay",
+          "to": "indexer",
+          "say": "send the order event"
+        },
+        {
+          "from": "indexer",
+          "to": "index",
+          "say": "update the index"
+        }
+      ]
+    }
+  ],
+  "notes": [
+    {
+      "link": {
+        "from": "relay",
+        "to": "indexer"
+      },
+      "text": "about 2 s behind"
+    }
+  ]
+}

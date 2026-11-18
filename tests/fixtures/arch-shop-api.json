@@ -1,0 +1,179 @@
+{
+  "title": "Orders API: Checks, charges, then records",
+  "blocks": [
+    {
+      "id": "http",
+      "kind": "service",
+      "name": "HTTP handler",
+      "role": "Parses requests and replies"
+    },
+    {
+      "id": "orders",
+      "kind": "service",
+      "name": "Order flow",
+      "role": "Validates, prices and reserves",
+      "parts": [
+        {
+          "id": "validate",
+          "shape": "guard",
+          "name": "Validator",
+          "role": "Rejects bad carts"
+        },
+        {
+          "id": "price",
+          "shape": "module",
+          "name": "Pricer",
+          "role": "Applies prices and tax"
+        },
+        {
+          "id": "reserve",
+          "shape": "gate",
+          "name": "Reserver",
+          "role": "Holds stock and charges"
+        }
+      ]
+    },
+    {
+      "id": "outbox-writer",
+      "kind": "service",
+      "name": "Outbox writer",
+      "role": "Adds the event to the commit"
+    },
+    {
+      "id": "web",
+      "kind": "external",
+      "name": "Shop web app",
+      "role": "Shows the cart and checks out"
+    },
+    {
+      "id": "payments",
+      "kind": "external",
+      "name": "Card processor",
+      "role": "Charges cards"
+    },
+    {
+      "id": "db",
+      "kind": "external",
+      "name": "Orders database",
+      "role": "Keeps orders and events"
+    }
+  ],
+  "links": [
+    {
+      "from": "web",
+      "to": "http",
+      "label": "GET /cart",
+      "style": "sync"
+    },
+    {
+      "from": "http",
+      "to": "validate",
+      "label": "the cart",
+      "style": "sync"
+    },
+    {
+      "from": "validate",
+      "to": "price",
+      "label": "valid lines",
+      "style": "sync"
+    },
+    {
+      "from": "price",
+      "to": "reserve",
+      "label": "priced order",
+      "style": "sync"
+    },
+    {
+      "from": "reserve",
+      "to": "payments",
+      "label": "charge the card",
+      "style": "sync"
+    },
+    {
+      "from": "reserve",
+      "to": "db",
+      "label": "insert order",
+      "style": "sync"
+    },
+    {
+      "from": "outbox-writer",
+      "to": "db",
+      "label": "append event",
+      "style": "sync"
+    },
+    {
+      "from": "reserve",
+      "to": "outbox-writer",
+      "label": "order placed",
+      "style": "sync"
+    }
+  ],
+  "path": {
+    "title": "Placing an order",
+    "steps": [
+      {
+        "from": "web",
+        "to": "http",
+        "say": "POST /orders"
+      },
+      {
+        "from": "http",
+        "to": "validate",
+        "say": "check the cart"
+      },
+      {
+        "from": "validate",
+        "to": "price",
+        "say": "price each line"
+      },
+      {
+        "from": "reserve",
+        "to": "payments",
+        "say": "charge the card"
+      },
+      {
+        "from": "reserve",
+        "to": "db",
+        "say": "write the order"
+      },
+      {
+        "from": "http",
+        "to": "web",
+        "say": "201 Created",
+        "waitsFor": 5
+      }
+    ]
+  },
+  "stories": [
+    {
+      "id": "declined",
+      "label": "Card declined",
+      "title": "The card processor says no",
+      "tone": "fail",
+      "steps": [
+        {
+          "from": "reserve",
+          "to": "payments",
+          "say": "charge the card"
+        },
+        {
+          "from": "payments",
+          "to": "reserve",
+          "say": "declined",
+          "mark": "stop"
+        },
+        {
+          "from": "http",
+          "to": "web",
+          "say": "402, try another card"
+        }
+      ]
+    }
+  ],
+  "notes": [
+    {
+      "on": "reserve",
+      "text": "stock held for 15 minutes"
+    }
+  ]
+}

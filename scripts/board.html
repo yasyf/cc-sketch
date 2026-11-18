@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Board check</title>
+    <style>
+      body { margin: 0; padding: 24px; background: #f4f3ee; font-family: system-ui, sans-serif; }
+      .host { --smap-max-h: min(80vh, 760px); border: 1px solid #dcdad2; border-radius: 10px; margin-bottom: 32px; }
+      [data-width="board"] { width: calc(100vw - 48px); }
+      [data-width="column"] { width: min(560px, 100%); }
+    </style>
+  </head>
+  <body>
+    <script type="module">
+      import { mount } from "../cc_sketch/site/sketch.js";
+      const q = new URLSearchParams(location.search);
+      const data = await fetch(`../${q.get("f")}`).then((r) => r.json());
+      const handles = ["board", "column"].map((w) => {
+        const h = document.createElement("div");
+        h.className = "host";
+        h.id = w;
+        h.dataset.width = w;
+        document.body.append(h);
+        return mount(h, data, { skin: q.get("skin") || "sketch", derived: q.has("derived") });
+      });
+      await Promise.all(handles.map((h) => h.ready));
+      window.boardReady = true;
+    </script>
+  </body>
+</html>

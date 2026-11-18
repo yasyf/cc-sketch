@@ -1,0 +1,91 @@
+{
+  "title": "Shop web app: Shows the cart and checks out",
+  "blocks": [
+    {
+      "id": "cart-ui",
+      "kind": "app",
+      "name": "Cart",
+      "role": "Lists what the shopper picked"
+    },
+    {
+      "id": "checkout-ui",
+      "kind": "app",
+      "name": "Checkout",
+      "role": "Takes the card and places the order"
+    },
+    {
+      "id": "shopper",
+      "kind": "external",
+      "name": "Shopper",
+      "role": "Browses and buys books"
+    },
+    {
+      "id": "api",
+      "kind": "external",
+      "name": "Orders API",
+      "role": "Checks, charges, then records",
+      "about": "One Go service behind the load balancer. It answers only after the order and its outbox event commit together."
+    }
+  ],
+  "links": [
+    {
+      "from": "shopper",
+      "to": "cart-ui",
+      "label": "picks books",
+      "style": "sync"
+    },
+    {
+      "from": "shopper",
+      "to": "checkout-ui",
+      "label": "taps Buy",
+      "style": "sync"
+    },
+    {
+      "from": "cart-ui",
+      "to": "api",
+      "label": "GET /cart",
+      "style": "sync"
+    },
+    {
+      "from": "checkout-ui",
+      "to": "api",
+      "label": "POST /orders",
+      "style": "sync"
+    }
+  ],
+  "path": {
+    "title": "Placing an order",
+    "steps": [
+      {
+        "from": "shopper",
+        "to": "checkout-ui",
+        "say": "tap Buy"
+      },
+      {
+        "from": "checkout-ui",
+        "to": "api",
+        "say": "POST /orders"
+      },
+      {
+        "from": "api",
+        "to": "checkout-ui",
+        "say": "201 Created"
+      }
+    ]
+  },
+  "stories": [
+    {
+      "id": "declined",
+      "label": "Card declined",
+      "title": "The card processor says no",
+      "tone": "fail",
+      "steps": [
+        {
+          "from": "api",
+          "to": "checkout-ui",
+          "say": "402, try another card"
+        }
+      ]
+    }
+  ]
+}

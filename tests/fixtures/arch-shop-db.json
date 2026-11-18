@@ -1,0 +1,83 @@
+{
+  "title": "Orders database: Keeps orders and events",
+  "blocks": [
+    {
+      "id": "orders-table",
+      "kind": "store",
+      "name": "Orders table",
+      "role": "One row per order",
+      "medium": "disk"
+    },
+    {
+      "id": "outbox",
+      "kind": "log",
+      "name": "Outbox",
+      "role": "Events waiting to ship",
+      "medium": "disk"
+    },
+    {
+      "id": "api",
+      "kind": "external",
+      "name": "Orders API",
+      "role": "Checks, charges, then records",
+      "about": "One Go service behind the load balancer. It answers only after the order and its outbox event commit together."
+    },
+    {
+      "id": "relay",
+      "kind": "external",
+      "name": "Outbox relay",
+      "role": "Ships new events"
+    }
+  ],
+  "links": [
+    {
+      "from": "api",
+      "to": "orders-table",
+      "label": "insert order",
+      "style": "sync"
+    },
+    {
+      "from": "api",
+      "to": "outbox",
+      "label": "append event",
+      "style": "sync"
+    },
+    {
+      "from": "relay",
+      "to": "outbox",
+      "label": "read new events",
+      "style": "control"
+    }
+  ],
+  "path": {
+    "title": "Placing an order",
+    "steps": [
+      {
+        "from": "api",
+        "to": "orders-table",
+        "say": "write the order"
+      }
+    ]
+  },
+  "stories": [
+    {
+      "id": "search-catches-up",
+      "label": "Search catches up",
+      "title": "A new order reaches search",
+      "tone": "ok",
+      "steps": [
+        {
+          "from": "relay",
+          "to": "outbox",
+          "say": "read new events"
+        }
+      ]
+    }
+  ],
+  "notes": [
+    {
+      "on": "outbox",
+      "text": "events kept for 7 days"
+    }
+  ]
+}

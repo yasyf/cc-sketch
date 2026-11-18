@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en" data-theme="light"{print}><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>{title}</title>
+<style>{faces}
+html,body{{margin:0;background:#fbfaf5}}
+#board{{height:100vh;height:100dvh}}
+:root[data-print] #board{{height:auto;width:{width}px}}
+:root[data-print] .smap.printing > .smap-canvas{{max-height:none}}
+</style></head><body><div id="board"></div>
+<script type="application/json" id="board-json">{board}</script>
+<script type="application/octet-stream" id="rough-js">{rough}</script>
+<script type="application/octet-stream" id="board-js">{renderer}</script>
+<script type="module">
+const module = (id) => import(URL.createObjectURL(new Blob([Uint8Array.from(atob(document.getElementById(id).textContent), (c) => c.charCodeAt(0))], {{ type: "text/javascript" }})));
+const [{{ default: rough }}, {{ mount }}] = await Promise.all([module("rough-js"), module("board-js")]);
+const host = document.getElementById("board");
+const board = JSON.parse(document.getElementById("board-json").textContent);
+const drawn = mount(host, board, {{ rough, font: false, fill: true }});
+await drawn.ready;
+await document.fonts.ready;
+const box = host.getBoundingClientRect();
+document.documentElement.dataset.drawn = drawn.problems.length ? drawn.problems.join("; ") : `${{Math.ceil(box.width)}}x${{Math.ceil(box.height)}}`;
+</script></body></html>

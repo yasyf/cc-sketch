@@ -1,0 +1,701 @@
+<svg class="smap-svg" role="img" aria-label="An order is on disk before the shopper hears yes" viewBox="2 -10 1405 733" style="--fl: 0px; --ft: 0px; --fr: 0px; --fb: 0px;">
+<defs>
+<pattern id="smap-dots-1" width="26" height="26" patternUnits="userSpaceOnUse" class="dotgrid" patternTransform="scale(1)">
+<circle cx="2" cy="2" r="2">
+</circle>
+</pattern>
+</defs>
+<rect x="-6000" y="-6000" width="14000" height="14000" fill="url(#smap-dots-1)">
+</rect>
+<g class="overview">
+<g>
+<g class="frame" data-frame="vm">
+<g class="k-ink3">
+<path stroke="#000" stroke-width="2" fill="none" stroke-dasharray="6 7">
+</path>
+</g>
+</g>
+<g class="frame" data-frame="phone">
+<g class="k-amber">
+<path stroke="#000" stroke-width="2" fill="none" stroke-dasharray="12 9">
+</path>
+</g>
+</g>
+<g class="frame" data-frame="api-proc">
+<g class="k-ink3">
+<path stroke="#000" stroke-width="1" fill="none" stroke-dasharray="2 5">
+</path>
+</g>
+</g>
+<g class="frame" data-frame="cloud">
+<g class="k-amber">
+<path stroke="#000" stroke-width="2" fill="none" stroke-dasharray="12 9">
+</path>
+</g>
+</g>
+</g>
+<g class="lanes">
+<text x="16" y="212" font-size="13" font-weight="650" class="t-sans t-caps t-ink3" text-anchor="middle" transform="rotate(-90 16 212)" letter-spacing="1">
+<tspan x="16" dy="0">MAIN PATH</tspan>
+</text>
+<text x="16" y="460" font-size="13" font-weight="650" class="t-sans t-caps t-ink3" text-anchor="middle" transform="rotate(-90 16 460)" letter-spacing="1">
+<tspan x="16" dy="0">BACKGROUND</tspan>
+</text>
+<text x="16" y="623" font-size="13" font-weight="650" class="t-sans t-caps t-ink3" text-anchor="middle" transform="rotate(-90 16 623)" letter-spacing="1">
+<tspan x="16" dy="0">CONTROL</tspan>
+</text>
+</g>
+<g>
+<g class="link" data-link="0">
+<g class="k-marker">
+<path stroke="#000" stroke-width="3" fill="none">
+</path>
+</g>
+<path class="fh-marker">
+</path>
+</g>
+<g class="link" data-link="1">
+<g class="k-marker">
+<path stroke="#000" stroke-width="3" fill="none">
+</path>
+</g>
+<path class="fh-marker">
+</path>
+</g>
+<g class="link" data-link="2">
+<g class="k-ink2">
+<path stroke="#000" stroke-width="2" fill="none" stroke-dasharray="9 7">
+</path>
+</g>
+<g class="k-ink2">
+<path stroke="#000" stroke-width="2" fill="none">
+</path>
+</g>
+</g>
+<g class="link" data-link="3">
+<g class="k-ink">
+<path stroke="#000" stroke-width="2" fill="none" stroke-dasharray="14 6">
+</path>
+</g>
+<g class="k-ink">
+<path stroke="#000" stroke-width="2" fill="none">
+</path>
+</g>
+<g class="k-ink">
+<path stroke="#000" stroke-width="2" fill="none">
+</path>
+</g>
+</g>
+<g class="link" data-link="4">
+<g class="k-ink3">
+<path stroke="#000" stroke-width="2" fill="none" stroke-dasharray="2 6">
+</path>
+</g>
+<g class="k-ink3">
+<path stroke="#000" stroke-width="2" fill="none">
+</path>
+</g>
+</g>
+</g>
+<g>
+<g class="frame" data-frame="vm">
+<text x="463" y="75" font-size="15" font-weight="600" class="t-ink3 halo" text-anchor="start">
+<tspan x="463" dy="0">Orders VM</tspan>
+</text>
+</g>
+<g class="frame" data-frame="phone">
+<text x="53" y="91" font-size="15" font-weight="600" class="t-amber halo" text-anchor="start">
+<tspan x="53" dy="0">Shopper's phone</tspan>
+</text>
+</g>
+<g class="frame" data-frame="api-proc">
+<text x="479" y="346" font-size="15" font-weight="600" class="t-ink3 halo" text-anchor="start">
+<tspan x="479" dy="0">orders-api process</tspan>
+</text>
+</g>
+<g class="frame" data-frame="cloud">
+<text x="1158" y="378" font-size="15" font-weight="600" class="t-amber halo" text-anchor="start">
+<tspan x="1158" dy="0">Our AWS account</tspan>
+</text>
+</g>
+</g>
+<g class="spine">
+<g class="ackring">
+<g class="k-hl">
+<path stroke="#000" stroke-width="8" fill="none">
+</path>
+</g>
+</g>
+</g>
+<g>
+</g>
+<g>
+<g class="block" data-block="app" tabindex="0" role="button" aria-label="Shop app: Places and retries orders">
+<rect class="hit" x="42" y="93" width="220" height="133">
+</rect>
+<g class="ring">
+<g class="k-hl">
+<path stroke="#000" stroke-width="5" fill="none">
+</path>
+</g>
+</g>
+<rect class="paper" x="52" y="103" width="200" height="113" rx="6">
+</rect>
+<g class="k-ink">
+<path stroke="#000" stroke-width="2" fill="none">
+</path>
+</g>
+<g class="k-ink">
+<path stroke="#000" stroke-width="2" fill="none">
+</path>
+</g>
+<g class="k-ink2">
+<path stroke="#000" stroke-width="1" fill="none">
+</path>
+</g>
+<g class="k-ink2">
+<path stroke="#000" stroke-width="1" fill="none">
+</path>
+</g>
+<g class="k-ink2">
+<path stroke="#000" stroke-width="1" fill="none">
+</path>
+</g>
+<text x="64" y="151" font-size="21" font-weight="700" class="" text-anchor="start">
+<tspan x="64" dy="0">Shop app</tspan>
+</text>
+<text x="64" y="174" font-size="17" font-weight="400" class="t-ink2" text-anchor="start">
+<tspan x="64" dy="0">Places and retries</tspan>
+<tspan x="64" dy="21">orders</tspan>
+</text>
+</g>
+<g class="block" data-block="api" tabindex="0" role="button" aria-label="Orders API: Checks, logs, then replies. 4/4. Press Enter to look inside">
+<rect class="hit" x="468" y="93" width="220" height="239">
+</rect>
+<g class="ring">
+<g class="k-hl">
+<path stroke="#000" stroke-width="5" fill="none">
+</path>
+</g>
+</g>
+<rect class="paper" x="478" y="103" width="200" height="219" rx="6">
+</rect>
+<g class="k-ink">
+<path stroke="#000" stroke-width="2" fill="none">
+</path>
+</g>
+<g class="k-ink">
+<path stroke="#000" stroke-width="1" fill="none">
+</path>
+</g>
+<g class="k-ink2">
+<path stroke="#000" stroke-width="2" fill="none">
+</path>
+</g>
+<g class="k-ink2">
+<path stroke="#000" stroke-width="1" fill="none">
+</path>
+</g>
+<g class="k-ink2">
+<path stroke="#000" stroke-width="2" fill="none">
+</path>
+</g>
+<g class="k-ink2">
+<path stroke="#000" stroke-width="2" fill="none">
+</path>
+</g>
+<g class="k-ink2">
+<path stroke="#000" stroke-width="2" fill="none">
+</path>
+</g>
+<g class="k-ink2">
+<path stroke="#000" stroke-width="2" fill="none">
+</path>
+</g>
+<g class="k-ink2">
+<path stroke="#000" stroke-width="2" fill="none">
+</path>
+</g>
+<g class="k-ink2">
+<path stroke="#000" stroke-width="2" fill="none">
+</path>
+</g>
+<g class="k-ink2">
+<path stroke="#000" stroke-width="2" fill="none">
+</path>
+</g>
+<g class="k-ink2">
+<path stroke="#000" stroke-width="2" fill="none">
+</path>
+</g>
+<text x="496" y="133" font-size="21" font-weight="700" class="" text-anchor="start">
+<tspan x="496" dy="0">Orders API</tspan>
+</text>
+<text x="496" y="156" font-size="17" font-weight="400" class="t-ink2" text-anchor="start">
+<tspan x="496" dy="0">Checks, logs, then</tspan>
+<tspan x="496" dy="21">replies</tspan>
+</text>
+<g class="strip">
+<g class="k-ink2">
+<path stroke="#000" stroke-width="1" fill="none">
+</path>
+</g>
+<g class="k-ink2">
+<path stroke="#000" stroke-width="2" fill="none">
+</path>
+</g>
+<g class="k-ink2">
+<path stroke="#000" stroke-width="2" fill="none">
+</path>
+</g>
+<g class="k-ink2">
+<path stroke="#000" stroke-width="1" fill="none">
+</path>
+</g>
+<g class="k-ink3">
+<path stroke="#000" stroke-width="1" fill="none">
+</path>
+</g>
+<g class="k-ink2">
+<path stroke="#000" stroke-width="1" fill="none">
+</path>
+</g>
+<g class="k-ink2">
+<path stroke="#000" stroke-width="2" fill="none">
+</path>
+</g>
+<g class="k-ink2">
+<path stroke="#000" stroke-width="1" fill="none">
+</path>
+</g>
+<g class="k-ink2">
+<path stroke="#000" stroke-width="1" fill="none">
+</path>
+</g>
+<g class="k-ink2">
+<path stroke="#000" stroke-width="1" fill="none">
+</path>
+</g>
+<g class="k-ink2">
+<path stroke="#000" stroke-width="1" fill="none">
+</path>
+</g>
+<g class="k-ink2">
+<path stroke="#000" stroke-width="1" fill="none">
+</path>
+</g>
+<title>HTTP handler → Retry gate</title>
+</g>
+<g class="heapin" data-part="seen">
+<title>Seen ids: inside the process</title>
+<rect class="paper2" x="486" y="238" width="184" height="54" rx="8">
+</rect>
+<g class="f-green">
+<path stroke="#000" stroke-width="1" fill="none">
+</path>
+</g>
+<g class="k-ink2">
+<path stroke="#000" stroke-width="1" fill="none" stroke-dasharray="7 4">
+</path>
+</g>
+<g class="k-ink2">
+<path stroke="#000" stroke-width="1" fill="none">
+</path>
+</g>
+<g class="k-ink2">
+<path stroke="#000" stroke-width="1" fill="none">
+</path>
+</g>
+<g class="k-ink2">
+<path stroke="#000" stroke-width="1" fill="none">
+</path>
+</g>
+<g class="k-ink2">
+<path stroke="#000" stroke-width="1" fill="none">
+</path>
+</g>
+<g class="k-ink2">
+<path stroke="#000" stroke-width="1" fill="none">
+</path>
+</g>
+<g class="k-ink2">
+<path stroke="#000" stroke-width="1" fill="none">
+</path>
+</g>
+<g class="k-ink2">
+<path stroke="#000" stroke-width="1" fill="none">
+</path>
+</g>
+<g class="k-ink2">
+<path stroke="#000" stroke-width="1" fill="none">
+</path>
+</g>
+<text x="536" y="262" font-size="15" font-weight="500" class="t-ink2 halo" text-anchor="start">
+<tspan x="536" dy="0">Last hour of</tspan>
+<tspan x="536" dy="18">order ids</tspan>
+</text>
+</g>
+<g class="bd pass">
+<title>Orders API: 4/4</title>
+<rect x="616" y="88" width="53" height="22" rx="11" class="base">
+</rect>
+<rect x="616" y="88" width="53" height="22" rx="11" class="face">
+</rect>
+<text x="642" y="104" text-anchor="middle" font-size="13" font-weight="700" class="t-sans">
+<tspan class="t-green">✓</tspan>
+<tspan class="t-ink3"> 4/4</tspan>
+</text>
+</g>
+</g>
+<g class="block" data-block="wal" tabindex="0" role="button" aria-label="Order log: Append, fsync per order. Press Enter to look inside">
+<rect class="hit" x="831" y="93" width="220" height="159">
+</rect>
+<g class="ring">
+<g class="k-hl">
+<path stroke="#000" stroke-width="5" fill="none">
+</path>
+</g>
+</g>
+<rect class="paper" x="841" y="103" width="200" height="139" rx="6">
+</rect>
+<g class="k-ink">
+<path stroke="#000" stroke-width="2" fill="none">
+</path>
+</g>
+<g class="k-ink">
+<path stroke="#000" stroke-width="2" fill="none">
+</path>
+</g>
+<g class="k-ink">
+<path stroke="#000" stroke-width="2" fill="none">
+</path>
+</g>
+<g class="k-ink">
+<path stroke="#000" stroke-width="2" fill="none">
+</path>
+</g>
+<g class="k-ink2">
+<path stroke="#000" stroke-width="1" fill="none">
+</path>
+</g>
+<g class="k-ink2">
+<path stroke="#000" stroke-width="1" fill="none">
+</path>
+</g>
+<g class="k-ink2">
+<path stroke="#000" stroke-width="1" fill="none">
+</path>
+</g>
+<g class="k-ink2">
+<path stroke="#000" stroke-width="1" fill="none">
+</path>
+</g>
+<text x="853" y="147" font-size="21" font-weight="700" class="" text-anchor="start">
+<tspan x="853" dy="0">Order log</tspan>
+</text>
+<text x="853" y="170" font-size="17" font-weight="400" class="t-ink2" text-anchor="start">
+<tspan x="853" dy="0">Append, fsync per</tspan>
+<tspan x="853" dy="21">order</tspan>
+</text>
+<g class="pill ">
+<rect x="853" y="207" width="40" height="17" rx="8">
+</rect>
+<text x="860" y="220" font-size="12" font-weight="700" class="t-sans t-caps t-ink3" text-anchor="start" letter-spacing="1">
+<tspan x="860" dy="0">EBS</tspan>
+</text>
+</g>
+</g>
+<g class="block" data-block="shipper" tabindex="0" role="button" aria-label="Log shipper: Copies closed segments">
+<rect class="hit" x="831" y="380" width="220" height="115">
+</rect>
+<g class="ring">
+<g class="k-hl">
+<path stroke="#000" stroke-width="5" fill="none">
+</path>
+</g>
+</g>
+<rect class="paper" x="841" y="390" width="200" height="95" rx="6">
+</rect>
+<g class="k-ink">
+<path stroke="#000" stroke-width="2" fill="none">
+</path>
+</g>
+<g class="k-ink2">
+<path stroke="#000" stroke-width="2" fill="none">
+</path>
+</g>
+<g class="k-ink2">
+<path stroke="#000" stroke-width="2" fill="none">
+</path>
+</g>
+<g class="k-ink2">
+<path stroke="#000" stroke-width="2" fill="none">
+</path>
+</g>
+<text x="853" y="420" font-size="21" font-weight="700" class="" text-anchor="start">
+<tspan x="853" dy="0">Log shipper</tspan>
+</text>
+<text x="853" y="443" font-size="17" font-weight="400" class="t-ink2" text-anchor="start">
+<tspan x="853" dy="0">Copies closed</tspan>
+<tspan x="853" dy="21">segments</tspan>
+</text>
+</g>
+<g class="block" data-block="bucket" tabindex="0" role="button" aria-label="Backup bucket: Keeps every segment">
+<rect class="hit" x="1147" y="380" width="220" height="159">
+</rect>
+<g class="ring">
+<g class="k-hl">
+<path stroke="#000" stroke-width="5" fill="none">
+</path>
+</g>
+</g>
+<rect class="paper" x="1157" y="390" width="200" height="139" rx="6">
+</rect>
+<g class="k-ink">
+<path stroke="#000" stroke-width="2" fill="none">
+</path>
+</g>
+<g class="k-ink">
+<path stroke="#000" stroke-width="2" fill="none">
+</path>
+</g>
+<g class="k-ink">
+<path stroke="#000" stroke-width="2" fill="none">
+</path>
+</g>
+<g class="k-ink">
+<path stroke="#000" stroke-width="2" fill="none">
+</path>
+</g>
+<text x="1173" y="436" font-size="21" font-weight="700" class="" text-anchor="start">
+<tspan x="1173" dy="0">Backup bucket</tspan>
+</text>
+<text x="1173" y="459" font-size="17" font-weight="400" class="t-ink2" text-anchor="start">
+<tspan x="1173" dy="0">Keeps every</tspan>
+<tspan x="1173" dy="21">segment</tspan>
+</text>
+<g class="pill ">
+<rect x="1173" y="496" width="32" height="17" rx="8">
+</rect>
+<text x="1180" y="508" font-size="12" font-weight="700" class="t-sans t-caps t-ink3" text-anchor="start" letter-spacing="1">
+<tspan x="1180" dy="0">S3</tspan>
+</text>
+</g>
+</g>
+<g class="block" data-block="key" tabindex="0" role="button" aria-label="Log key: Wraps the disk key">
+<rect class="hit" x="1147" y="563" width="220" height="120">
+</rect>
+<g class="ring">
+<g class="k-hl">
+<path stroke="#000" stroke-width="5" fill="none">
+</path>
+</g>
+</g>
+<rect class="paper" x="1157" y="573" width="200" height="100" rx="6">
+</rect>
+<g class="k-ink">
+<path stroke="#000" stroke-width="2" fill="none">
+</path>
+</g>
+<g class="k-ink2">
+<path stroke="#000" stroke-width="2" fill="none">
+</path>
+</g>
+<g class="k-ink2">
+<path stroke="#000" stroke-width="1" fill="none">
+</path>
+</g>
+<g class="k-ink2">
+<path stroke="#000" stroke-width="2" fill="none">
+</path>
+</g>
+<g class="k-ink2">
+<path stroke="#000" stroke-width="2" fill="none">
+</path>
+</g>
+<g class="k-ink2">
+<path stroke="#000" stroke-width="2" fill="none">
+</path>
+</g>
+<text x="1169" y="603" font-size="21" font-weight="700" class="" text-anchor="start">
+<tspan x="1169" dy="0">Log key</tspan>
+</text>
+<text x="1169" y="626" font-size="17" font-weight="400" class="t-ink2" text-anchor="start">
+<tspan x="1169" dy="0">Wraps the disk key</tspan>
+</text>
+<g class="pill ">
+<rect x="1169" y="642" width="44" height="17" rx="8">
+</rect>
+<text x="1176" y="654" font-size="12" font-weight="700" class="t-sans t-caps t-ink3" text-anchor="start" letter-spacing="1">
+<tspan x="1176" dy="0">KMS</tspan>
+</text>
+</g>
+</g>
+</g>
+<g class="spine">
+<g class="step" data-step="2" role="button" tabindex="0" aria-label="Step 3: reply 201, Orders API to Shop app" aria-hidden="false" aria-pressed="false">
+<g class="k-marker">
+<path stroke="#000" stroke-width="2" fill="none">
+</path>
+</g>
+<g class="k-marker">
+<path stroke="#000" stroke-width="2" fill="none">
+</path>
+</g>
+<g>
+<rect x="305" y="212" width="120" height="26" fill="transparent">
+</rect>
+<circle cx="320" cy="224" r="11" class="disc">
+</circle>
+<text x="320" y="229" font-size="13" font-weight="700" class="t-sans t-paper" text-anchor="middle">
+<tspan x="320" dy="0">3</tspan>
+</text>
+<text x="337" y="230" font-size="18" font-weight="600" class="t-marker halo" text-anchor="start">
+<tspan x="337" dy="0">reply 201</tspan>
+</text>
+</g>
+</g>
+<g class="ack" data-step="2">
+<title>Step 3 waits here until step 2 is done</title>
+<rect class="paper" x="406" y="154" width="8" height="38">
+</rect>
+<g class="k-red">
+<path stroke="#000" stroke-width="2" fill="none">
+</path>
+</g>
+<g class="k-red">
+<path stroke="#000" stroke-width="2" fill="none">
+</path>
+</g>
+<g class="k-red">
+<path stroke="#000" stroke-width="2" fill="none">
+</path>
+</g>
+<g class="k-red">
+<path stroke="#000" stroke-width="2" fill="none">
+</path>
+</g>
+<circle cx="410" cy="154" r="4" class="disc stop">
+</circle>
+<g class="ack-lab">
+<g>
+<rect x="280" y="176" width="123" height="21" fill="transparent">
+</rect>
+<text x="284" y="190" font-size="14" font-weight="600" class="t-red halo" text-anchor="start">
+<tspan x="284" dy="0">waits for step 2</tspan>
+</text>
+</g>
+</g>
+</g>
+</g>
+<g>
+<g class="lab" data-link="0">
+<g class="step" data-step="0" role="button" tabindex="0" aria-label="Step 1: send the order, Shop app to Orders API" aria-hidden="false" aria-pressed="false">
+<rect x="280" y="106" width="116" height="48" fill="transparent">
+</rect>
+<circle cx="295" cy="118" r="11" class="disc">
+</circle>
+<text x="295" y="123" font-size="13" font-weight="700" class="t-sans t-paper" text-anchor="middle">
+<tspan x="295" dy="0">1</tspan>
+</text>
+<text x="312" y="124" font-size="18" font-weight="600" class="t-marker halo" text-anchor="start">
+<tspan x="312" dy="0">send the</tspan>
+<tspan x="312" dy="22">order</tspan>
+</text>
+</g>
+</g>
+<g class="lab plain gone" data-link="0">
+<g>
+<rect x="283" y="118" width="111" height="23" fill="transparent">
+</rect>
+<text x="287" y="134" font-size="16" font-weight="500" class="t-ink2 halo" text-anchor="start">
+<tspan x="287" dy="0">POST /orders</tspan>
+</text>
+</g>
+</g>
+<g class="lab" data-link="1">
+<g class="step" data-step="1" role="button" tabindex="0" aria-label="Step 2: append and fsync, Orders API to Order log" aria-hidden="false" aria-pressed="false">
+<rect x="697" y="118" width="125" height="48" fill="transparent">
+</rect>
+<circle cx="712" cy="132" r="11" class="disc">
+</circle>
+<text x="712" y="136" font-size="13" font-weight="700" class="t-sans t-paper" text-anchor="middle">
+<tspan x="712" dy="0">2</tspan>
+</text>
+<text x="729" y="136" font-size="18" font-weight="600" class="t-marker halo" text-anchor="start">
+<tspan x="729" dy="0">append</tspan>
+<tspan x="729" dy="22">and fsync</tspan>
+</text>
+</g>
+</g>
+<g class="lab plain gone" data-link="1">
+<g>
+<rect x="727" y="122" width="66" height="42" fill="transparent">
+</rect>
+<text x="731" y="138" font-size="16" font-weight="500" class="t-ink2 halo" text-anchor="start">
+<tspan x="731" dy="0">append</tspan>
+<tspan x="731" dy="19">+ fsync</tspan>
+</text>
+</g>
+</g>
+<g class="lab" data-link="2">
+<g>
+<rect x="946" y="295" width="75" height="42" fill="transparent">
+</rect>
+<text x="950" y="311" font-size="16" font-weight="500" class="t-ink2 halo" text-anchor="start">
+<tspan x="950" dy="0">closed</tspan>
+<tspan x="950" dy="19">segment</tspan>
+</text>
+</g>
+</g>
+<g class="lab" data-link="3">
+<g>
+<rect x="1068" y="408" width="62" height="23" fill="transparent">
+</rect>
+<text x="1072" y="424" font-size="16" font-weight="500" class="t-ink2 halo" text-anchor="start">
+<tspan x="1072" dy="0">upload</tspan>
+</text>
+</g>
+</g>
+<g class="lab" data-link="4">
+<g>
+<rect x="877" y="537" width="68" height="42" fill="transparent">
+</rect>
+<text x="881" y="553" font-size="16" font-weight="500" class="t-ink2 halo" text-anchor="start">
+<tspan x="881" dy="0">unwrap</tspan>
+<tspan x="881" dy="19">at boot</tspan>
+</text>
+</g>
+</g>
+</g>
+<g>
+<g class="note" transform="rotate(0 1157 217)">
+<g class="f-sticky">
+<path stroke="none" stroke-width="0" fill="#000">
+</path>
+</g>
+<g class="k-ink3">
+<path stroke="#000" stroke-width="1" fill="none">
+</path>
+</g>
+<text x="1073" y="212" font-size="20" font-weight="500" class="t-sticky" text-anchor="start">
+<tspan x="1073" dy="0">fsync adds about</tspan>
+<tspan x="1073" dy="24">2 ms per order</tspan>
+</text>
+</g>
+</g>
+<g class="pathlayer">
+</g>
+<g class="thesis">
+<text x="50" y="45" font-size="23" font-weight="600" class="" text-anchor="start">
+<tspan x="50" dy="0">An order is on disk before the shopper hears yes</tspan>
+</text>
+<g class="k-marker">
+<path stroke="#000" stroke-width="2" fill="none">
+</path>
+</g>
+</g>
+</g>
+<g class="inside-layer">
+</g>
+</svg>

@@ -1,0 +1,78 @@
+{
+  "title": "Outbox relay: Ships new events",
+  "blocks": [
+    {
+      "id": "poller",
+      "kind": "worker",
+      "name": "Poller",
+      "role": "Reads new events every second"
+    },
+    {
+      "id": "publisher",
+      "kind": "worker",
+      "name": "Publisher",
+      "role": "Sends each event once"
+    },
+    {
+      "id": "db",
+      "kind": "external",
+      "name": "Orders database",
+      "role": "Keeps orders and events"
+    },
+    {
+      "id": "search",
+      "kind": "external",
+      "name": "Search",
+      "role": "Finds books and orders"
+    }
+  ],
+  "links": [
+    {
+      "from": "poller",
+      "to": "db",
+      "label": "read new events",
+      "style": "control"
+    },
+    {
+      "from": "poller",
+      "to": "publisher",
+      "label": "a batch",
+      "style": "sync"
+    },
+    {
+      "from": "publisher",
+      "to": "search",
+      "label": "order event",
+      "style": "async"
+    }
+  ],
+  "stories": [
+    {
+      "id": "search-catches-up",
+      "label": "Search catches up",
+      "title": "A new order reaches search",
+      "tone": "ok",
+      "steps": [
+        {
+          "from": "poller",
+          "to": "db",
+          "say": "read new events"
+        },
+        {
+          "from": "publisher",
+          "to": "search",
+          "say": "send the order event"
+        }
+      ]
+    }
+  ],
+  "notes": [
+    {
+      "link": {
+        "from": "publisher",
+        "to": "search"
+      },
+      "text": "about 2 s behind"
+    }
+  ]
+}

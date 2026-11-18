@@ -1,0 +1,67 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.13", "3.14"]
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v8.2.0
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache-dependency-glob: uv.lock
+
+      - name: Let Chrome sandbox itself
+        run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+
+      - name: Sync (dev)
+        run: uv sync --extra dev
+
+      - name: Type check (ty, warnings only)
+        continue-on-error: true
+        run: uvx prek run ty --all-files
+
+      - name: Test (pytest)
+        run: uv run pytest
+
+      - name: Upload drawings that missed their golden
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: drawn-${{ matrix.python-version }}
+          path: tests/golden/*.actual.svg
+          if-no-files-found: ignore
+
+      - name: Build + smoke-test wheel in a fresh venv
+        run: |
+          uv build
+          rm -rf .wheel-smoke
+          uv venv --seed .wheel-smoke
+          uv pip install --python .wheel-smoke/bin/python dist/*.whl
+          .wheel-smoke/bin/cc-sketch --help
+
+  geometry:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: "1.3.14"
+
+      - name: No label, box, note or arrow collides at any window
+        run: bun scripts/board.ts
